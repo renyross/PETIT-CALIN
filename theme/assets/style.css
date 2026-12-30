@@ -543,7 +543,13 @@ dialog.expandedChat:has(.chatTools){inset:0;width:min(640px,95vw);max-height:95d
 .ask input{border:0;padding:6px;font-size:16px}
 .ask button{background:#111111;color:white;border-radius:50%;width:34px;height:34px;font-size:21px}
 dialog:has(.offer){padding:0}
-dialog:has(.clubOffer){width:min(720px,94vw)}
+dialog:has(.clubOffer){width:min(940px,94vw);height:fit-content;overflow:auto}
+@media(min-width:768px){
+ .clubOffer form{padding:30px 36px 22px;gap:10px}
+ .clubOffer form h3{font-size:clamp(22px,2vw,28px);text-transform:none;text-wrap:balance}
+ .clubOffer form>span{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+ .clubOffer form small{text-align:center}
+}
 .clubOffer{display:grid;grid-template-columns:43% 57%;text-align:left}
 .offerPhoto{background:url(winter.jpg) 55% center/cover}
 .offer form{padding:34px 26px 22px;display:grid;gap:12px}

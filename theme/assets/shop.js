@@ -63,13 +63,6 @@ document.addEventListener('click',e=>{
  const position=Number(d.step)>0?stops.find(x=>x>rail.scrollLeft+2):stops.reverse().find(x=>x<rail.scrollLeft-2)
  rail.scrollTo({left:position??0,behavior:'smooth'})
  }
- if(d.family!==undefined){
-  if(+d.family>=0){show('Menu');mega(+d.family)}
-  else{
-   show('Explorer')
-   panel.insertAdjacentHTML('beforeend',`<div class="exploreMenu"><a href="${demo?'#collection':'/collections/all'}">Toutes nos collections</a><a href="${pageURL('blog')}">Le Journal</a><a href="${pageURL('carte')}">Carte cadeau</a><a href="${pageURL('faq')}">Centre d’aide</a><a href="${pageURL('suivre-ma-commande')}">Suivre ma commande</a><a href="${pageURL('coordonnees')}">Nous contacter</a><button data-panel="À propos">À propos</button></div>`)
-  }
- }
  if(d.panel)openPanel(d.panel)
  if(d.group){location.hash='collection-'+[1,2,3,4,5,6][d.group]}
  if(d.open){dialog.close();location.hash='produit-'+d.open}
@@ -1283,7 +1276,7 @@ if(shortcuts){
   clearTimeout(opening)
   closing=setTimeout(dismiss,230)
  }
- shortcuts.querySelectorAll('[data-family]').forEach(button=>{
+ shortcuts.querySelectorAll('button[data-panel]').forEach(button=>{
   button.addEventListener('pointerenter',event=>{
    if(event.pointerType!=='mouse'||innerWidth<768||dialog.matches(':modal'))return
    clearTimeout(closing)
