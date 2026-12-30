@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 690 220" role="img" aria-label="Petit Câlin, tendresse et douceur">
+<g fill="currentColor" font-family="Helvetica Neue,Arial,sans-serif">
+<g font-size="145" font-weight="700" letter-spacing="-5"><text x="0" y="144" textLength="281" lengthAdjust="spacingAndGlyphs">Petit</text><text x="397" y="144" textLength="287" lengthAdjust="spacingAndGlyphs">câlin</text></g>
+<defs><mask id="hug"><rect width="100" height="166" fill="white"/><g fill="black" stroke="black" stroke-linecap="round" stroke-width="4.6">
+<path d="M0 56Q16 68 28 63Q44 48 53 50L60 57 55 72Q40 70 29 80L0 91Z"/>
+<path d="M43 54L55 45M51 56L64 53M53 62L69 62M51 67L66 71M49 70L60 78" fill="none"/>
+<path d="M100 91Q85 111 73 103Q58 92 44 99L40 115 51 126 78 121 100 130Z"/>
+<path d="M53 103L42 92M49 105L34 101M46 111L30 110M46 116L33 120M49 120L39 130" fill="none"/>
+</g></mask></defs><g transform="translate(294 2)" mask="url(#hug)">
+<circle cx="18" cy="17" r="15"/><circle cx="80" cy="17" r="15"/>
+<path d="M12 36C12-9 88-9 88 36Q89 51 83 63C101 71 104 105 85 102L78 99Q79 147 90 143L92 148Q64 149 45 148L18 150 8 135Q-5 102 10 84L17 78Q8 58 12 36Z"/>
+<rect x="4" y="126" width="32" height="35" rx="13"/><rect x="63" y="126" width="32" height="35" rx="13"/></g>
+<text x="143" y="212" font-size="40" letter-spacing="1.3" textLength="405" lengthAdjust="spacingAndGlyphs">tendresse et douceur</text>
+</g></svg>
