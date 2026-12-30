@@ -188,7 +188,7 @@ function mega(index=-1,family=menuFamilies.find(ids=>ids.includes(index))||roots
  ['FAQ','faq'],
  ['Le Journal','blog'],
  ['Nous contacter','coordonnees']
- ].map(([label,path])=>'<a href="'+pageURL(path)+'">'+label+'</a>').join('')+'</div>'
+ ].map(([label,path])=>'<a href="'+pageURL(path)+'">'+label+'</a>').join('')+ '<button class="helpMarket" data-panel="Pays" aria-haspopup="dialog">'+market.dataset.label+' ⌄</button></div>'
  if(mobile){mobileNavigation(index,branch,help);return}
  const previous=panel.querySelector('.roots')?.scrollTop||0
  panel.innerHTML='<div class="roots"><div class="menuBrand"><span class="brandLogo" role="img" aria-label="Petit Câlin — tendresse et douceur"></span></div>'+family.map(k=>'<button aria-expanded="'+(k===index)+'" data-root="'+k+'">'+thumb(k)+roots[k]+'<span class="sign">'+(k===index?'−':'+')+'</span></button>').join('')+(family.length===roots.length?help:'')+'</div>'+branch
@@ -933,10 +933,11 @@ function setMarket(code){
  const [c,name,currency]=current
  market.innerHTML=flag(c)+' <span>'+currency+'</span> ⌄'
  market.title=name
+ market.dataset.label=flag(c)+' '+name+' ('+currency+')'
  const foot=document.querySelector('.endTools>span')
  if(foot){
   const btn=document.createElement('button');btn.dataset.panel='Pays'
-  btn.textContent=flag(c)+' '+name+' ('+currency+')';foot.replaceChildren(btn)
+  btn.textContent=market.dataset.label;foot.replaceChildren(btn)
  }
 }
 setMarket(countrySelect?.value||localStorage.getItem('pcRegion')||'FR')
