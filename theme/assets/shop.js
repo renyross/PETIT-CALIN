@@ -7,12 +7,20 @@ function sync(){
  document.querySelectorAll('[data-like]').forEach(x=>{if(x.matches('.action'))x.textContent=likes[x.dataset.like]?'Retirer des favoris ✓':'Ajouter aux favoris';x.classList.toggle('active',!!likes[x.dataset.like]);x.setAttribute('aria-pressed',!!likes[x.dataset.like])})
  if(demo)document.querySelector('#count').textContent=basket.length||''
 }
+let hoveringMenu=false
 function show(title){
+ if(!hoveringMenu && dialog.matches('.flyout')){
+  dialog.close()
+  dialog.classList.remove('flyout')
+ }
  delete panel.dataset.resume
  dialog.classList.remove('expandedChat','mega','compactMenu')
  panel.replaceChildren()
  const h=document.createElement('h2');h.textContent=title;panel.append(h)
- if(!dialog.open)dialog.showModal()
+ if(!dialog.open){
+  if(hoveringMenu)dialog.show()
+  else dialog.showModal()
+ }
 }
 function list(ids){
  if(!ids.length)panel.append('Aucun article pour le moment.')
@@ -1154,7 +1162,7 @@ if(journal){
  }
  controls.querySelectorAll('button').forEach(el=>el.onclick=()=>posts.scrollBy({left:(posts.children[1].offsetLeft-posts.children[0].offsetLeft)*Number(el.dataset.dir),behavior:'smooth'}))
  posts.onscroll=adjust;new ResizeObserver(adjust).observe(posts)
- journal.insertAdjacentHTML('beforeend','<a class="toJournal" href="'+pageURL('blog')+'">Découvrir le journal</a>')
+ journal.insertAdjacentHTML('beforeend','<a class="toJournal pc-cta" href="'+pageURL('blog')+'">Découvrir le journal</a>')
 }
 
 const servicePages={
@@ -1194,6 +1202,8 @@ function serviceRoute(){
   const lead=list.firstElementChild
   area.prepend(lead)
   lead.classList.add('leadGuide')
+  const copy=lead.querySelector('.guideText')
+  copy.append(lead.querySelector('.abstract'),lead.querySelector('.readButton'))
   lead.insertAdjacentHTML('afterend','<h2>Conseils et guides d’achat</h2>')
  }
  if(key==='faq'){
@@ -1261,3 +1271,37 @@ function giftPage(page,area){
 }
 window.addEventListener('hashchange',serviceRoute)
 serviceRoute()
+
+const shortcuts=document.querySelector('header .shortcuts')
+if(shortcuts){
+ let opening,closing
+ const dismiss=()=>{
+  clearTimeout(opening)
+  if(dialog.open && dialog.matches('.flyout'))dialog.close()
+ }
+ const leave=()=>{
+  clearTimeout(opening)
+  closing=setTimeout(dismiss,230)
+ }
+ shortcuts.querySelectorAll('[data-family]').forEach(button=>{
+  button.addEventListener('pointerenter',event=>{
+   if(event.pointerType!=='mouse'||innerWidth<768||dialog.matches(':modal'))return
+   clearTimeout(closing)
+   opening=setTimeout(()=>{
+    if(dialog.matches(':modal'))return
+    dialog.classList.add('flyout')
+    dialog.style.setProperty('--menu-top',Math.round(button.getBoundingClientRect().bottom)+'px')
+    hoveringMenu=true
+    try{button.click()}finally{hoveringMenu=false}
+   },140)
+  })
+  button.addEventListener('pointerleave',leave)
+ })
+ dialog.addEventListener('pointerenter',()=>clearTimeout(closing))
+ dialog.addEventListener('pointerleave',()=>{if(dialog.matches('.flyout'))leave()})
+ dialog.addEventListener('close',()=>{if(!dialog.open)dialog.classList.remove('flyout')})
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')dismiss()})
+ document.addEventListener('pointerdown',e=>{if(!dialog.contains(e.target))dismiss()})
+ window.addEventListener('scroll',dismiss)
+ window.addEventListener('resize',dismiss)
+}
