@@ -1227,7 +1227,13 @@ body.serviceOpen header .brandLogo{filter:none}
 }
 
 @media (min-width:768px){
- body header>button[data-panel="Menu"][aria-label="Menu"]{display:none}
+ body header>button[data-panel="Menu"][aria-label="Menu"]{display:grid;place-items:center;min-height:40px}
+ header>button[data-panel="Menu"] svg{width:24px;height:24px}
+ header .shortcuts{font-weight:700}
+}
+@media(min-width:1051px){
+ header>button[data-panel="Menu"]{margin-right:10px}
+ header .shortcuts{gap:23px;font-size:15px}
 }
 body dialog.flyout[open]{position:fixed;inset:var(--menu-top) auto auto 0;margin:0;z-index:9999;max-height:calc(100dvh - var(--menu-top));height:auto;overflow:auto;box-shadow:0 12px 35px #0002;border-radius:0 0 10px 0}
 dialog.flyout.mega #panel{height:min(640px,calc(100dvh - var(--menu-top)))}
