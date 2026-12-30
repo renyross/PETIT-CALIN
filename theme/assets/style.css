@@ -1217,3 +1217,7 @@ body.serviceOpen header .brandLogo{filter:none}
  header .shortcuts{gap:10px;font-size:12px}
  body header .brandLogo,.index header .brandLogo{width:118px}
 }
+
+@media (min-width:768px){
+ body header>button[data-panel="Menu"][aria-label="Menu"]{display:none}
+}

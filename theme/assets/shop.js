@@ -59,7 +59,7 @@ document.addEventListener('click',e=>{
   if(+d.family>=0){show('Menu');mega(+d.family)}
   else{
    show('Explorer')
-   panel.insertAdjacentHTML('beforeend',`<div class="exploreMenu"><a href="${demo?'#collection':'/collections/all'}">Toutes nos collections</a><a href="${pageURL('blog')}">Le Journal</a><a href="${pageURL('carte')}">Carte cadeau</a><a href="${pageURL('faq')}">Centre d’aide</a><button data-panel="À propos">À propos</button></div>`)
+   panel.insertAdjacentHTML('beforeend',`<div class="exploreMenu"><a href="${demo?'#collection':'/collections/all'}">Toutes nos collections</a><a href="${pageURL('blog')}">Le Journal</a><a href="${pageURL('carte')}">Carte cadeau</a><a href="${pageURL('faq')}">Centre d’aide</a><a href="${pageURL('suivre-ma-commande')}">Suivre ma commande</a><a href="${pageURL('coordonnees')}">Nous contacter</a><button data-panel="À propos">À propos</button></div>`)
   }
  }
  if(d.panel)openPanel(d.panel)
@@ -166,7 +166,8 @@ function collectionName(root,group,v){
 }
 const leaves=[...new Set([...destinations,...roots.flatMap(root=>Object.entries(menu[root]).flatMap(([group,values])=>values.map(v=>collectionName(root,group,v))))])]
 const slug=v=>v.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ /g,'-')
-function mega(index=-1){
+const menuFamilies=[[0,1,2,3,4,6],[5,8],[9,7],[]]
+function mega(index=-1,family=menuFamilies.find(ids=>ids.includes(index))||roots.map((_,k)=>k)){
  dialog.classList.toggle('compactMenu',index<0)
  dialog.classList.add('mega')
  const mobile=matchMedia('(max-width:767.98px)').matches
@@ -189,7 +190,7 @@ function mega(index=-1){
  ].map(([label,path])=>'<a href="'+pageURL(path)+'">'+label+'</a>').join('')+'</div>'
  if(mobile){mobileNavigation(index,branch,help);return}
  const previous=panel.querySelector('.roots')?.scrollTop||0
- panel.innerHTML='<div class="roots"><div class="menuBrand"><span class="brandLogo" role="img" aria-label="Petit Câlin — tendresse et douceur"></span></div>'+roots.map((v,k)=>'<button aria-expanded="'+(k===index)+'" data-root="'+k+'">'+thumb(k)+v+'<span class="sign">'+(k===index?'−':'+')+'</span></button>'+(mobile&&k===index?branch:'')).join('')+help+'</div>'+(mobile?'':branch)
+ panel.innerHTML='<div class="roots"><div class="menuBrand"><span class="brandLogo" role="img" aria-label="Petit Câlin — tendresse et douceur"></span></div>'+family.map(k=>'<button aria-expanded="'+(k===index)+'" data-root="'+k+'">'+thumb(k)+roots[k]+'<span class="sign">'+(k===index?'−':'+')+'</span></button>').join('')+(family.length===roots.length?help:'')+'</div>'+branch
  panel.querySelector('.roots').scrollTop=previous
  panel.querySelectorAll('[data-root]').forEach(b=>{
  const k=+b.dataset.root
@@ -197,13 +198,13 @@ function mega(index=-1){
  if(!mobile && k!==index){
   b.onpointermove=e=>{
    if(e.pointerType!=='mouse'||timer)return
-   timer=setTimeout(()=>{if(dialog.open&&b.isConnected)mega(k)},120)
+   timer=setTimeout(()=>{if(dialog.open&&b.isConnected)mega(k,family)},120)
   }
   b.onpointerleave=()=>{clearTimeout(timer);timer=null}
  }
  b.onclick=()=>{
  clearTimeout(timer)
- mega(k===index?-1:k)
+ mega(k===index?-1:k,family)
  const current=panel.querySelector('[data-root="'+k+'"]')
  current.focus({preventScroll:true})
  if(mobile)current.scrollIntoView({block:'start'})
@@ -1121,7 +1122,7 @@ function mobileNavigation(index,branch,help){
   content.querySelector('.goBack').onclick=()=>mega()
   return
  }
- const groups=[[0,1,2,3,4,6],[5,8],[7,9],[]]
+ const groups=menuFamilies
  content.innerHTML='<button class="findPlush" data-panel="Recherche"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg>　Que cherchez-vous aujourd’hui ?</button><div class="phoneTabs"></div><div class="phoneLinks"></div>'
  const tabs=content.querySelector('.phoneTabs'),links=content.lastElementChild
  function choose(i){
