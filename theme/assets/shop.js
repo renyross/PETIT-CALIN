@@ -1107,7 +1107,7 @@ function purchaseBar(detail,buy,add,name){
 
 function mobileNavigation(index,branch,help){
  dialog.classList.remove('compactMenu')
- panel.innerHTML='<div class="phoneMenu"><button class="phoneFav" data-panel="Favoris" aria-label="Mes favoris">♡</button><div class="phoneContent"></div></div>'
+ panel.innerHTML='<div class="phoneMenu"><div class="phoneContent"></div></div>'
  const content=panel.querySelector('.phoneContent')
  if(index>=0){
   content.innerHTML='<button class="goBack">‹　'+roots[index]+'</button>'+branch

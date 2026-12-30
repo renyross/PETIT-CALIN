@@ -1193,14 +1193,13 @@ body.serviceOpen header .brandLogo{filter:none}
  dialog.mega #panel{display:block;overflow:auto;padding:0 4% 40px}
  dialog.mega .close{left:4%;right:auto;top:10px;font-size:30px;position:absolute;z-index:5}
  .phoneMenu{padding-top:64px;position:relative}
- .phoneFav{position:absolute;top:8px;right:0;font:32px Arial}
  .phoneContent .findPlush{width:100%;text-align:left;background:#f5f5f5;padding:17px;color:#555}
- .phoneTabs,.tileStrip{display:flex;gap:16px;overflow:auto;scrollbar-width:none}
+ .phoneTabs{display:flex;gap:16px;overflow:auto;scrollbar-width:none}
  .phoneTabs{border-bottom:1px solid #ddd;margin:12px 0 20px}
  .phoneTabs button{padding:12px 0;white-space:nowrap;font-size:14px}
  .phoneTabs button[aria-pressed=true]{border-bottom:2px solid #111}
- .tileStrip{gap:9px;margin-bottom:20px;scroll-snap-type:x mandatory}
- .tileStrip button{flex:0 0 81%;aspect-ratio:1.78;background:linear-gradient(transparent,#0008),url(hero.jpg) center/cover;color:white;display:flex;align-items:end;text-transform:uppercase;text-align:left;font-weight:bold;padding:16px;scroll-snap-align:start}
+ .tileStrip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:20px}
+ .tileStrip button{width:100%;aspect-ratio:1.25;border-radius:9px;background:linear-gradient(transparent 35%,#000b),url(hero.jpg) 68% center/cover;color:white;display:flex;align-items:end;text-transform:uppercase;text-align:left;font-size:clamp(11px,3vw,15px);font-weight:700;line-height:1.15;padding:clamp(9px,2.7vw,15px);overflow-wrap:anywhere}
  .tileStrip button+button{background-image:linear-gradient(transparent,#0008),url(winter.jpg)}
  .phoneLinks>button,.phoneLinks>a,.phoneContent .goBack{display:flex;align-items:center;justify-content:space-between;width:100%;padding:16px 2px;font-size:16px;text-align:left}
  .phoneLinks>button span{font-size:24px;line-height:1}
