@@ -55,6 +55,13 @@ document.addEventListener('click',e=>{
  const position=Number(d.step)>0?stops.find(x=>x>rail.scrollLeft+2):stops.reverse().find(x=>x<rail.scrollLeft-2)
  rail.scrollTo({left:position??0,behavior:'smooth'})
  }
+ if(d.family!==undefined){
+  if(+d.family>=0){show('Menu');mega(+d.family)}
+  else{
+   show('Explorer')
+   panel.insertAdjacentHTML('beforeend',`<div class="exploreMenu"><a href="${demo?'#collection':'/collections/all'}">Toutes nos collections</a><a href="${pageURL('blog')}">Le Journal</a><a href="${pageURL('carte')}">Carte cadeau</a><a href="${pageURL('faq')}">Centre d’aide</a><button data-panel="À propos">À propos</button></div>`)
+  }
+ }
  if(d.panel)openPanel(d.panel)
  if(d.group){location.hash='collection-'+[1,2,3,4,5,6][d.group]}
  if(d.open){dialog.close();location.hash='produit-'+d.open}
@@ -817,8 +824,8 @@ function renderReviews(box,models){
  if(!demo){box.insertAdjacentHTML('beforeend','<p>Aucun avis publié pour le moment.</p>');return}
  box.insertAdjacentHTML('beforeend',`<div class="storyControls">
   <button aria-expanded="false">Lire tous les avis</button><small>Avis fictifs</small>
-  <button>Ⅱ Pause</button><button aria-label="Avis précédent">←</button><button aria-label="Avis suivant">→</button>
- </div><div class="storyRow"></div>`)
+  <button>Ⅱ Pause</button>
+ </div><div class="storyStage"><div class="storyRow"></div><button aria-label="Avis précédent">←</button><button aria-label="Avis suivant">→</button></div>`)
  const row=box.querySelector('.storyRow')
  examples.forEach(([author,comment],i)=>{
   const model=models[i],name=model.querySelector('.item strong').previousSibling.textContent.trim()
@@ -864,7 +871,7 @@ function renderReviews(box,models){
  let active=0,hold=0
  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
  let paused=reduced.matches
- const [all,pause,prev,next]=box.querySelectorAll('.storyControls button')
+ const [all,pause,prev,next]=box.querySelectorAll('.storyControls button,.storyStage>button')
  const updatePause=()=>pause.textContent=paused?'▷ Lecture':'Ⅱ Pause'
  updatePause()
  function layoutStories(){
@@ -873,7 +880,7 @@ function renderReviews(box,models){
    if(expanded){delete card.dataset.pos;card.removeAttribute('aria-hidden');card.tabIndex=0;return}
    let d=(i-active+count)%count
    if(d>count/2)d-=count
-   const hidden=Math.abs(d)>(matchMedia("(max-width:767px)").matches?0:2)
+   const hidden=Math.abs(d)>1
    card.dataset.pos=hidden?'hide':String(d)
    card.setAttribute('aria-hidden',hidden?'true':'false')
    card.tabIndex=hidden?-1:0
@@ -1121,7 +1128,8 @@ function mobileNavigation(index,branch,help){
   panel.dataset.tab=i
   Array.from(tabs.children).forEach((el,k)=>el.setAttribute('aria-pressed',i===k))
   const ids=groups[i]
-  links.innerHTML='<div class="tileStrip">'+(ids.length?ids:[0,9]).slice(0,2).map((id,j)=>'<button data-section="'+id+'">'+roots[id]+'</button>').join('')+'</div>'+
+  const featured=[0,5,9,1][i]
+  links.innerHTML='<div class="tileStrip"><button data-section="'+featured+'">'+roots[featured]+'</button></div>'+
    ids.map(id=>'<button data-section="'+id+'">'+roots[id]+'<span>›</span></button>').join('')+
    '<a href="'+(demo?'#collection':'/collections/all')+'">Toutes nos collections</a><a href="'+pageURL('carte')+'">Carte cadeau</a>'+help
   links.querySelectorAll('[data-section]').forEach(el=>el.onclick=()=>mega(+el.dataset.section))
